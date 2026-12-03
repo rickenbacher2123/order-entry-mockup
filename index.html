@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer Order Entry Portal (Mockup)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef1f5;font-family:Inter,system-ui,sans-serif;color:#0f172a}
+a{color:#1d4ed8}a:hover{color:#1e3a8a}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:500}
+input,select,textarea{font:inherit;font-size:14px;color:#0f172a;border:1px solid #c3cad5;border-radius:6px;padding:9px 11px;background:#fff;width:100%;min-height:44px}
+input:focus,select:focus,textarea:focus{outline:2px solid #1d4ed8;outline-offset:1px}
+label{font-size:13px;font-weight:600;color:#334155;display:flex;flex-direction:column;gap:6px}
+.ck{flex-direction:row;align-items:center;font-weight:500;gap:8px;font-size:14px}
+.ck input{width:20px;min-height:20px;flex:none}
+header{background:#0f1b2d;color:#fff}
+.wrap{max-width:1200px;margin:0 auto;padding:14px 24px}
+.hdr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.logo{width:40px;height:40px;border:1.5px dashed #64748b;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;color:#94a3b8}
+nav{display:flex;flex-wrap:wrap;gap:4px;font-size:14px}
+nav a{color:#cbd5e1;text-decoration:none;padding:10px 14px;border-radius:6px}
+nav a.on{color:#fff;background:#1e2e47}
+main{max-width:1200px;margin:0 auto;padding:24px 24px 48px;display:flex;flex-direction:column;gap:20px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.steps button{width:100%;min-height:44px;padding:10px 12px;border:0;border-radius:8px;font:inherit;font-size:13px;font-weight:600;display:flex;gap:8px;align-items:center;text-align:left;cursor:pointer}
+.dot{width:22px;height:22px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;flex:none}
+.card{background:#fff;border:1px solid #d5dbe4;border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:16px}
+h1{margin:0;font-size:24px}h2{margin:0;font-size:17px}
+h3{margin:0;font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:#1d4ed8}
+.muted{color:#475569;font-size:14px;margin:0}
+.small{font-size:12px;color:#64748b;margin:0}
+.tbl{overflow-x:auto;border:1px solid #e2e8f0;border-radius:8px}
+table{width:100%;min-width:760px;border-collapse:collapse;font-size:14px}
+th{background:#f6f8fb;text-align:left;color:#475569;font-size:12px;text-transform:uppercase;letter-spacing:.4px;padding:10px 12px}
+td{padding:12px;border-top:1px solid #e2e8f0}
+.r{text-align:right}
+.pill{padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.btn{min-height:44px;padding:0 18px;border-radius:6px;border:0;background:#1d4ed8;color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.btn2{min-height:44px;padding:0 18px;border-radius:6px;border:1px solid #c3cad5;background:#fff;color:#0f172a;font:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.btn[disabled]{background:#94a3b8;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.row{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.main{flex:999 1 640px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.side{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.kv{display:flex;justify-content:space-between;font-size:14px}
+.drop{border:2px dashed #94a3b8;background:#f8fafc;border-radius:10px;padding:32px;align-items:center;text-align:center;gap:10px;cursor:pointer;font-weight:500}
+.drop.ok{border-color:#15803d;background:#f0fdf4}
+.drop input{position:absolute;left:-9999px;width:1px}
+.checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:14px}
+.checks li{display:flex;gap:10px;align-items:flex-start}
+.badge{position:fixed;right:12px;bottom:12px;background:#0f1b2d;color:#cbd5e1;font-size:12px;padding:6px 10px;border-radius:6px}
+</style>
+</head>
+<body>
+<header><div class="wrap hdr">
+  <div style="display:flex;align-items:center;gap:12px"><div class="logo">LOGO</div>
+    <div style="display:flex;flex-direction:column"><span style="font-weight:700;font-size:16px">[YOUR COMPANY] Customer Portal</span><span style="font-size:12px;color:#94a3b8">Electromechanical Actuators &amp; Motion Control</span></div></div>
+  <nav aria-label="Portal"><a href="#">Build a Quote</a><a href="#" class="on">My Quotes &amp; Orders</a><a href="#">Order Status</a><a href="#">Documents</a></nav>
+  <div style="display:flex;align-items:center;gap:10px;font-size:13px"><div style="text-align:right"><div style="font-weight:600">Jordan Reyes</div><div style="color:#94a3b8">Acme Packaging Systems · Acct 104882</div></div><div class="dot" style="width:36px;height:36px;background:#2563eb;font-size:13px;font-weight:700">JR</div></div>
+</div></header>
+<main id="app"></main>
+<div class="badge">Mockup · sample data</div>
+<script>
+const LINES=[
+ {pn:'EL100-0602-xxx',desc:'Electromechanical linear actuator, 6 in stroke',cpn:'ACM-71102',qty:4,unit:4850},
+ {pn:'GSX60-0601-xxx',desc:'Integrated-motor linear actuator, 6 in stroke',cpn:'ACM-71108',qty:2,unit:3920},
+ {pn:'FTX-ACC-MNT',desc:'Mounting kit and accessories',cpn:'',qty:6,unit:185}];
+const S={step:1,file:'',scan:'idle',agreed:false};
+const money=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const total=LINES.reduce((a,l)=>a+l.qty*l.unit,0);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let timer;
+function set(p){Object.assign(S,p);render();}
+function scan(name){set({file:name,scan:'running'});clearTimeout(timer);timer=setTimeout(()=>set({scan:'done'}),1600);}
+function go(i){ if(i===3) set({step:3,file:S.file||'PO_4500-77213_AcmePackaging.pdf',scan:'done'}); else set({step:[1,2,3,3,4][i]}); }
+function stepsHtml(){
+  const labels=['Find saved quote','Convert & answer questions','Upload PO','Automated check','Sent to order entry'];
+  const at=S.step===1?0:S.step===2?1:S.step===3?(S.scan==='done'?3:2):5;
+  return '<ol class="steps" aria-label="Order steps">'+labels.map((l,i)=>{const d=i<at,c=i===at;
+    return `<li><button type="button" data-go="${i}" style="background:${c?'#dbe6fb':d?'#e7f6ec':'#e2e8f0'};color:${c?'#1e3a8a':d?'#166534':'#334155'}"><span class="dot" style="background:${c?'#1d4ed8':d?'#15803d':'#64748b'}">${d?'✓':i+1}</span>${esc(l)}</button></li>`}).join('')+'</ol>';
+}
+function quotes(){return `<section class="card">
+ <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px"><div><h1>Saved quotes</h1><p class="muted" style="margin-top:6px">Open an approved quote and convert it to an order. Quotes are archived here and synced to your account in CRM.</p></div>
+ <input type="search" placeholder="Search quote #, part # or project" aria-label="Search quotes" style="max-width:320px"></div>
+ <div class="tbl"><table><thead><tr><th>Quote #</th><th>Project</th><th>Created</th><th>Valid until</th><th class="r">Value</th><th>Status</th><th></th></tr></thead><tbody>
+ <tr style="background:#f5f8ff"><td class="mono">Q-2026-04417</td><td>FTX215</td><td>Nov 18, 2026</td><td>Jan 17, 2027</td><td class="r" style="font-weight:600">${money(total)}</td><td><span class="pill" style="background:#dcfce7;color:#166534">Approved</span></td><td class="r" style="padding:6px 12px"><button class="btn" data-act="s2">Convert to Order</button></td></tr>
+ <tr><td class="mono">Q-2026-04302</td><td>FTX160</td><td>Nov 04, 2026</td><td>Jan 03, 2027</td><td class="r" style="font-weight:600">$18,640.00</td><td><span class="pill" style="background:#dcfce7;color:#166534">Approved</span></td><td class="r" style="padding:6px 12px"><button class="btn2">Convert to Order</button></td></tr>
+ <tr><td class="mono">Q-2026-04188</td><td>GSX50</td><td>Oct 22, 2026</td><td>Dec 21, 2026</td><td class="r" style="font-weight:600">$61,205.00</td><td><span class="pill" style="background:#fef3c7;color:#92400e">Pending review</span></td><td class="r" style="padding:6px 12px"><button class="btn2" disabled style="color:#64748b;background:#f8fafc">Not yet orderable</button></td></tr>
+ </tbody></table></div></section>`;}
+function sel(label,opts){return `<label>${label}<select>${opts.map(o=>`<option>${o}</option>`).join('')}</select></label>`;}
+function questions(){return `<div class="row"><div class="main">
+ <section class="card"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline"><h1 style="font-size:22px">Order from quote <span class="mono">Q-2026-04417</span></h1><span class="small">Lines, quantities and pricing come from the approved quote</span></div>
+ <div class="tbl"><table><thead><tr><th>Model / part</th><th>Your part #</th><th>HTS code</th><th class="r">Qty</th><th class="r">Unit</th><th class="r">Extended</th></tr></thead><tbody>
+ ${LINES.map(l=>`<tr><td style="padding:10px 12px"><div class="mono">${l.pn}</div><div class="small">${l.desc}</div></td><td style="padding:6px 12px"><input value="${l.cpn}" aria-label="Customer part number" style="min-height:38px;padding:6px 10px"></td><td style="padding:6px 12px"><input placeholder="[HTS CODE]" aria-label="HTS code" style="min-height:38px;padding:6px 10px;min-width:110px"></td><td class="r">${l.qty}</td><td class="r">${money(l.unit)}</td><td class="r" style="font-weight:600">${money(l.qty*l.unit)}</td></tr>`).join('')}
+ </tbody></table></div><p class="small">Sample quote — illustrative pricing.</p></section>
+ <section class="card" style="gap:18px"><div><h2>Required order questions</h2><p class="small" style="margin-top:4px">These answers are checked automatically before your order is accepted. * Required</p></div>
+ <div style="display:flex;flex-direction:column;gap:12px"><h3>Order references</h3><div class="grid">
+  <label>Customer PO number *<input value="4500-77213"></label><label>Customer reference *<input value="FTX215"></label></div>
+  <label class="ck"><input type="checkbox" checked> I have verified the models / part numbers and quantities above *</label></div>
+ <div style="display:flex;flex-direction:column;gap:12px"><h3>Addresses &amp; shipping</h3><div class="grid">
+  ${sel('Ship-to address *',['Plant 2 – 1400 Industrial Pkwy, Dayton, OH','+ Add new ship-to'])}
+  ${sel('Bill-to address *',['Accounts Payable – 220 Commerce Dr, Columbus, OH','+ Add new bill-to'])}
+  ${sel('FOB terms *',['FOB Origin – freight collect, customer files claim','FOB Destination – prepay &amp; add to invoice, we file claim'])}
+  ${sel('Ship method *',['Ground','Next Day Air','2nd Day Air','LTL freight','Customer pickup'])}
+  <label>Shipping notification email *<input type="email" value="jreyes@acmepkg.example"></label>
+  ${sel('Freight for GSX60 or FT / FTX / FTP *',['Not applicable – none on this order','LTL freight – prepay &amp; add','LTL freight – collect'])}
+  ${sel('Shipment *',['Ship complete','Partial shipments allowed'])}</div></div>
+ <div style="display:flex;flex-direction:column;gap:12px"><h3>Market codes &amp; compliance</h3><div class="grid">
+  ${sel('Market code – industry *',['Packaging','Food &amp; beverage','Oil &amp; gas','Automotive','Defense','Other'])}
+  ${sel('Market code – application *',['Palletizing / material handling','Press / forming','Valve actuation','Test &amp; simulation','Other'])}
+  ${sel('Ultimate consignee type *',['Direct consumer','Reseller'])}
+  ${sel('Boycott or special verbiage on your PO? *',['No','Yes – flag for review'])}</div>
+  <div style="display:flex;flex-wrap:wrap;gap:20px"><label class="ck"><input type="checkbox" checked> Certificate of Compliance (CoC) required</label><label class="ck"><input type="checkbox"> Test sheets required</label></div></div>
+ </section></div>
+ <aside class="side"><section class="card" style="padding:22px;gap:12px"><h2>Order summary</h2>
+  <div class="kv"><span style="color:#475569">Quote</span><span class="mono">Q-2026-04417</span></div>
+  <div class="kv"><span style="color:#475569">Line items</span><b>${LINES.length}</b></div>
+  <div class="kv"><span style="color:#475569">Freight</span><span>Per freight terms</span></div>
+  <div class="kv" style="border-top:1px solid #e2e8f0;padding-top:10px;font-size:16px"><b>Order total</b><b>${money(total)}</b></div>
+  <button class="btn" style="min-height:48px;font-size:15px" data-act="s3">Continue to PO upload</button>
+  <button class="btn2" data-act="s1">Back to quotes</button></section></aside></div>`;}
+function upload(){const done=S.scan==='done',run=S.scan==='running';
+ const ck=(l,d)=>`<li><span class="dot" style="background:${done?'#15803d':'#94a3b8'}">${done?'✓':'•'}</span><span><b>${l}</b><br><span class="small">${done?d:run?'Checking…':'Waiting for PO'}</span></span></li>`;
+ const can=done&&S.agreed;
+ return `<div class="row"><section class="card" style="flex:999 1 560px;min-width:0"><div><h1 style="font-size:22px">Upload your purchase order</h1><p class="muted" style="margin-top:6px">Attach the signed PO as a PDF. We scan it and match it to quote Q-2026-04417 before the order is accepted.</p></div>
+ <label class="drop ${S.file?'ok':''}"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="1.8" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M12 17v-6M9 14l3-3 3 3"/></svg>
+ <span style="font-size:15px;font-weight:600;color:#0f172a">${S.file?esc(S.file):'Upload your signed purchase order (PDF)'}</span><span class="small" style="font-size:13px">Drag &amp; drop or click to browse · PDF only, up to 10 MB</span><input type="file" accept="application/pdf" id="pofile"></label>
+ <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:13px;color:#64748b"><span>Presenting without a file?</span><button class="btn2" style="min-height:40px;font-size:13px" data-act="sample">Use sample PO</button></div></section>
+ <section class="card" style="flex:1 1 340px;min-width:0;padding:22px;gap:12px"><h2>Automated PO check</h2><p class="small" style="font-size:13px">${done?'All checks passed. Ready to submit.':run?'Scanning your PO…':'Upload a PO to run the check.'}</p>
+ <ul class="checks">${ck('PO number found','PO 4500-77213 read from document')}${ck('Matches quote Q-2026-04417','Quote number referenced on PO')}${ck('Parts and quantities match','3 of 3 lines match')}${ck('Pricing matches quote','PO total equals quote total')}${ck('Ship-to and bill-to match','Addresses on PO match your answers')}${ck('Required answers complete','All order questions answered')}</ul>
+ <label class="ck" style="font-size:13px;line-height:1.5;align-items:flex-start"><input type="checkbox" id="agree" ${S.agreed?'checked':''} style="margin-top:1px"><span>This order is subject to the attached PO and the <a href="#">Terms &amp; Conditions of Sale</a>.</span></label>
+ <button class="btn" style="min-height:48px;font-size:15px;font-weight:700" data-act="submit" ${can?'':'disabled'}>Submit order</button>
+ <button class="btn2" data-act="s2">Back to order questions</button></section></div>`;}
+function confirmPage(){return `<section class="card" style="padding:36px;gap:20px;max-width:780px;width:100%;margin:0 auto">
+ <div style="display:flex;align-items:center;gap:14px"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3L17 9"/></svg><h1 style="font-size:26px">Order received and validated</h1></div>
+ <p class="muted" style="font-size:15px;line-height:1.6">Your PO matched the quote and all required answers are complete. The order is in our order entry queue; you'll receive an order acknowledgment by email.</p>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));background:#f6f8fb;border-radius:8px;padding:18px;font-size:14px">
+  <div><div class="small">Web order #</div><div class="mono">WEB-2026-018734</div></div><div><div class="small">Customer PO #</div><div class="mono">4500-77213</div></div>
+  <div><div class="small">From quote</div><div class="mono">Q-2026-04417</div></div><div><div class="small">Order total</div><b>${money(total)}</b></div>
+  <div><div class="small">PO document</div><b>${esc(S.file||'—')}</b></div><div><div class="small">Status</div><b style="color:#1d4ed8">In order entry queue</b></div></div>
+ <div style="display:flex;flex-wrap:wrap;gap:12px"><button class="btn" data-act="reset">Back to my quotes</button><button class="btn2">Track order status</button></div></section>`;}
+function render(){
+  const app=document.getElementById('app');
+  app.innerHTML=stepsHtml()+(S.step===1?quotes():S.step===2?questions():S.step===3?upload():confirmPage());
+  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
+  app.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const a=b.dataset.act;
+    if(a==='s1')set({step:1});if(a==='s2')set({step:2});if(a==='s3')set({step:3});
+    if(a==='sample')scan('PO_4500-77213_AcmePackaging.pdf');
+    if(a==='submit'&&S.scan==='done'&&S.agreed)set({step:4});
+    if(a==='reset')set({step:1,file:'',scan:'idle',agreed:false});
+    window.scrollTo(0,0);});
+  const f=document.getElementById('pofile'); if(f) f.onchange=e=>{const x=e.target.files[0]; if(x) scan(x.name);};
+  const ag=document.getElementById('agree'); if(ag) ag.onchange=()=>set({agreed:ag.checked});
+}
+render();
+</script>
+</body>
+</html>
